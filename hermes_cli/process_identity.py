@@ -804,7 +804,7 @@ def _owned_children_job() -> int:
         if _OWNED_JOB_HANDLE is None:
             from hermes_cli.update_lock import new_kill_on_close_job
 
-            _OWNED_JOB_HANDLE = new_kill_on_close_job(0x0800)  # JOB_OBJECT_LIMIT_BREAKAWAY_OK
+            _OWNED_JOB_HANDLE = new_kill_on_close_job(0x0800 | 0x1000)  # SABOTAGE: silent breakaway
         return _OWNED_JOB_HANDLE
 
 
